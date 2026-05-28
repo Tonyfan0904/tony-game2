@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>香山南港：潮汐與指尖的交響 - 傳統剖蚵文化體驗</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght=300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #020617;
+            touch-action: manipulation;
+        }
+        /* 隱藏滾動條但保持功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* 畫作卡片動畫 */
+        .art-card {
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+        .art-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(20, 184, 166, 0.15), 0 10px 10px -5px rgba(20, 184, 166, 0.05);
+        }
+        /* 水波紋與光效 */
+        @keyframes pulse-gold {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 15px rgba(245, 158, 11, 0.6); }
+            50% { transform: scale(1.1); box-shadow: 0 0 25px rgba(245, 158, 11, 0.9); }
+        }
+        .pulse-btn-gold {
+            animation: pulse-gold 2s infinite;
+        }
+        @keyframes pulse-emerald {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 15px rgba(16, 185, 129, 0.6); }
+            50% { transform: scale(1.08); box-shadow: 0 0 25px rgba(16, 185, 129, 0.9); }
+        }
+        .pulse-btn-emerald {
+            animation: pulse-emerald 1.5s infinite;
+        }
+        /* 紅色受傷閃爍特效 */
+        @keyframes hurt-flash {
+            0% { background-color: rgba(239, 68, 68, 0.4); }
+            100% { background-color: transparent; }
+        }
+        .flash-hurt {
+            animation: hurt-flash 0.4s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <header class="bg-slate-900/90 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <span class="text-2xl">🦪</span>
+                <div>
+                    <h1 class="font-bold text-lg md:text-xl text-teal-400 tracking-wide">香山南港：潮汐與指尖的交響</h1>
+                    <p class="text-xs text-slate-400">新竹市南港里傳統剖蚵與濕地生態體驗</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="bg-slate-950/80 px-3 py-1.5 rounded-full border border-teal-500/30 flex items-center space-x-2">
+                    <span class="text-xs text-slate-400">累積積分</span>
+                    <span id="global-score" class="font-bold text-teal-400 text-lg">0</span>
+                </div>
+                <button id="btn-audio-toggle" class="text-slate-400 hover:text-teal-400 transition" title="靜音/開音效">
+                    <i class="fas fa-volume-up text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 flex flex-col justify-center">
+
+        <section id="screen-welcome" class="space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="bg-teal-900/60 text-teal-300 border border-teal-500/30 px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase">香山濕地生態與人文藝術</span>
+                <h2 class="text-3xl md:text-5xl font-black text-white leading-tight">指尖上的歲月，敲開潮間帶的寶藏</h2>
+                <p class="text-slate-300 text-sm md:text-base leading-relaxed">
+                    新竹市香山區的<b>南港里</b>，緊鄰著台灣海峽，擁有得天獨厚的泥質灘地。這裡的鮮蚵採用「吊棚式養殖」，終年經受強烈東北季風與潮汐的洗禮，肉質緊實彈牙。
+                    我們透過在地珍貴畫作與濕地生態寫實創作，帶您深入阿嬤們一刀一劃的剖蚵歲月與美麗的潮間帶風光。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-4">
+                <div class="art-card bg-slate-900 rounded-2xl overflow-hidden border border-teal-500/30 flex flex-col">
+                    <div class="relative group cursor-pointer overflow-hidden aspect-[4/3] bg-slate-950">
+                        <img src="13584126429813885484.jpeg" alt="香山濕地與剖蚵生態大觀" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x450/111827/ffffff?text=13584126429813885484.jpeg'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-85"></div>
+                        <span class="absolute bottom-3 left-3 bg-teal-500 text-slate-950 text-xs font-bold px-2 py-1 rounded">主體意象：濕地與產業</span>
+                    </div>
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-base text-white mb-1">濕地生態與剖蚵日常</h3>
+                            <p class="text-[11px] text-slate-400 leading-relaxed">
+                                融合了香山濕地最寫實的風景：桌上堆積如山的粗糙鮮蚵，周圍彈跳的彈塗魚、揮舞大螯的招潮蟹、海星與寄居蟹，將南港里豐富的生態與傳統剖蚵完美勾勒在一起。
+                            </p>
+                        </div>
+                        <button onclick="zoomImage('13584126429813885484.jpeg', '濕地生態與剖蚵日常', '這幅大作生動刻畫了香山潮間帶的多元生命力。除了圍坐剖蚵的阿嬤，周圍布滿了彈塗魚、招潮蟹與海洋生物，展現了人與大自然和諧共生的精緻勞動場景。')" class="mt-3 text-xs text-teal-400 hover:text-teal-300 font-medium flex items-center space-x-1">
+                            <span><i class="fas fa-search-plus"></i> 放大觀賞與解說</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="art-card bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 flex flex-col">
+                    <div class="relative group cursor-pointer overflow-hidden aspect-[4/3] bg-slate-950">
+                        <img src="LINE_ALBUM_畫作_260528_1.jpg" alt="齊心協力剖蚵趣" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x450/222d3f/ffffff?text=LINE_ALBUM_畫作_260528_1.jpg'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute bottom-3 left-3 bg-teal-500 text-slate-950 text-xs font-bold px-2 py-1 rounded">畫作一：日常風景</span>
+                    </div>
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-base text-white mb-1">齊心協力剖蚵趣</h3>
+                            <p class="text-[11px] text-slate-400 leading-relaxed">
+                                刻畫了兩位蚵農阿嬤圍坐在傳統木桌旁共同剖蚵的溫馨場景。傳統木桌堆滿鮮蚵，彩色的膠盆分別裝著水與肥美的白嫩蚵肉，充滿在地生活的溫度。
+                            </p>
+                        </div>
+                        <button onclick="zoomImage('LINE_ALBUM_畫作_260528_1.jpg', '齊心協力剖蚵趣', '呈現南港里阿嬤們圍坐木桌、攜手剖蚵的溫馨一幕，點點粉彩與油彩交織成溫暖的鄰里互助畫面。')" class="mt-3 text-xs text-teal-400 hover:text-teal-300 font-medium flex items-center space-x-1">
+                            <span><i class="fas fa-search-plus"></i> 放大觀賞與解說</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="art-card bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 flex flex-col">
+                    <div class="relative group cursor-pointer overflow-hidden aspect-[4/3] bg-slate-950">
+                        <img src="LINE_ALBUM_畫作_260528_2.jpg" alt="藍天下的採蚵人" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x450/222d3f/ffffff?text=LINE_ALBUM_畫作_260528_2.jpg'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute bottom-3 left-3 bg-teal-500 text-slate-950 text-xs font-bold px-2 py-1 rounded">畫作二：海上採收</span>
+                    </div>
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-base text-white mb-1">藍天下的採蚵人</h3>
+                            <p class="text-[11px] text-slate-400 leading-relaxed">
+                                這幅畫作生動地描繪了在蔚藍的天空與大海背景下，戴著遮陽斗笠、穿著防護袖套的採蚵人，身旁堆放著滿載著現採鮮蚵的鐵絲網籃。
+                            </p>
+                        </div>
+                        <button onclick="zoomImage('LINE_ALBUM_畫作_260528_2.jpg', '藍天下的採蚵人', '描繪了戴著斗笠的蚵農在海天一色下，將剛採收、沾滿泥沙的蚵串裝入鐵網籃中的辛勞模樣。')" class="mt-3 text-xs text-teal-400 hover:text-teal-300 font-medium flex items-center space-x-1">
+                            <span><i class="fas fa-search-plus"></i> 放大觀賞與解說</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="art-card bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 flex flex-col">
+                    <div class="relative group cursor-pointer overflow-hidden aspect-[4/3] bg-slate-950">
+                        <img src="LINE_ALBUM_畫作_260528_3.jpg" alt="艷陽下的堅持" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x450/222d3f/ffffff?text=LINE_ALBUM_畫作_260528_3.jpg'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-transparent opacity-80"></div>
+                        <span class="absolute bottom-3 left-3 bg-teal-500 text-slate-950 text-xs font-bold px-2 py-1 rounded">畫作三：專業秤重</span>
+                    </div>
+                    <div class="p-4 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-base text-white mb-1">艷陽下的堅持</h3>
+                            <p class="text-[11px] text-slate-400 leading-relaxed">
+                                專注的婦人在五彩大遮陽傘下，於堆滿鮮蚵的木工作檯前細心剖蚵。地上的傳統磅秤與膠盆，展現了古老交易的豐收環節。
+                            </p>
+                        </div>
+                        <button onclick="zoomImage('LINE_ALBUM_畫作_260528_3.jpg', '艷陽下的堅持', '細緻呈現遮陽傘下的工作檯、地上的傳統磅秤與裝裝滿肥美蚵肉的粉紅盆，是南港里極具生活感與生命力的刻畫。')" class="mt-3 text-xs text-teal-400 hover:text-teal-300 font-medium flex items-center space-x-1">
+                            <span><i class="fas fa-search-plus"></i> 放大觀賞與解說</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center justify-center pt-8 space-y-4">
+                <button id="btn-start-game" class="px-8 py-4 bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-400 hover:to-emerald-500 text-slate-950 font-black text-xl rounded-full shadow-lg hover:shadow-teal-500/20 transform hover:-translate-y-1 active:translate-y-0 transition-all duration-200 tracking-wider">
+                    進入剖蚵文化體驗之旅 <i class="fas fa-chevron-right ml-2 animate-pulse"></i>
+                </button>
+                <p class="text-xs text-slate-500">建議使用寬螢幕或橫屏遊玩以獲得最佳體驗</p>
+            </div>
+        </section>
+
+        <section id="screen-stage1" class="hidden space-y-4">
+            <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span class="bg-blue-900/60 text-blue-300 border border-blue-500/30 px-2 py-0.5 rounded text-xs font-bold">第一關</span>
+                    <h3 class="text-xl font-bold text-white mt-1">搶收香山鮮蚵：搶在漲潮前！</h3>
+                    <p class="text-xs text-slate-400">駕駛採蚵鐵牛車前進美麗的香山海岸！閃避彈跳的彈塗魚與保育螃蟹，唯有採集到鮮蚵才有分數，並決定下一關有多少鮮蚵可剖！</p>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <div class="text-center">
+                        <span class="block text-[10px] text-slate-400 uppercase font-semibold">剩餘時間</span>
+                        <span id="s1-timer" class="text-2xl font-black text-rose-400">10 <span class="text-xs">秒</span></span>
+                    </div>
+                    <div class="text-center">
+                        <span class="block text-[10px] text-slate-400 uppercase font-semibold">採集鮮蚵</span>
+                        <span id="s1-count" class="text-2xl font-black text-teal-400">0 <span class="text-xs">顆</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="s1-instructions" class="bg-slate-900 border border-slate-800 p-6 rounded-2xl text-center space-y-4 max-w-xl mx-auto my-8 shadow-xl">
+                <div class="text-5xl text-blue-400 mb-2"><i class="fas fa-water"></i></div>
+                <h4 class="text-lg font-bold text-white">【關卡說明：潮間帶搶收】</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    香山濕地與海岸潮差巨大，蚵農必須趕在漲潮前，開著採蚵車在沙水交錯的海岸線上搶收。
+                    請控制採蚵車左右移動，盡可能<b>收集落下的寫實白灰色鮮蚵 🦪</b>！
+                    避開 <b>會跳動的彈塗魚 🐟</b> 與 <b>招潮蟹 🦀</b>（撞到會被扣分數 -5分 且畫面會短暫震動！）
+                    <br><span class="text-amber-400 font-bold">※ 本關限時 10 秒（必定玩滿10秒不提早結束），採集顆數直接決定下一關的數量！</span>
+                </p>
+                <div class="flex justify-center space-x-6 text-xs text-slate-400 pt-2 border-t border-slate-800">
+                    <div><span class="text-teal-400 text-sm">🦪 白灰鮮蚵</span> +1 顆鮮蚵 (+10 分)</div>
+                    <div><span class="text-amber-400 text-sm">🐟 彈塗魚</span> 撞擊干擾 (-5 分)</div>
+                    <div><span class="text-rose-400 text-sm">🦀 招潮蟹</span> 保育警告 (-5 分)</div>
+                </div>
+                <div class="pt-4">
+                    <button onclick="startStage1()" class="px-6 py-2.5 bg-blue-500 hover:bg-blue-400 text-slate-950 font-bold rounded-full transition">
+                        出發！前往香山海邊
+                    </button>
+                </div>
+            </div>
+
+            <div id="s1-game-container" class="hidden relative w-full aspect-[2.2/1] bg-slate-950 rounded-2xl overflow-hidden border-2 border-slate-800 shadow-inner">
+                <canvas id="stage1-canvas" class="w-full h-full block"></canvas>
+                
+                <div class="absolute bottom-4 left-4 right-4 flex justify-between items-center pointer-events-none md:hidden">
+                    <button id="btn-move-left" class="pointer-events-auto w-14 h-14 rounded-full bg-slate-900/80 border border-slate-600 flex items-center justify-center active:scale-95 text-white text-xl">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button id="btn-move-right" class="pointer-events-auto w-14 h-14 rounded-full bg-slate-900/80 border border-slate-600 flex items-center justify-center active:scale-95 text-white text-xl">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-stage2" class="hidden space-y-4">
+            <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span class="bg-teal-900/60 text-teal-300 border border-teal-500/30 px-2 py-0.5 rounded text-xs font-bold">第二關</span>
+                    <h3 class="text-xl font-bold text-white mt-1">手藝考驗：精巧剖蚵與完美切貝柱</h3>
+                    <p class="text-xs text-slate-400">緊隨波飄移的插口、快速用力撬開！在指針對準「綠色貝柱」安全區時切斷，才能獲得高價完美鮮蚵！</p>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <div class="text-center">
+                        <span class="block text-[10px] text-slate-400 uppercase font-semibold">剩餘剖蚵數量</span>
+                        <span id="s2-progress" class="text-2xl font-black text-amber-400">0 / 0 <span class="text-xs">顆</span></span>
+                    </div>
+                    <div class="text-center">
+                        <span class="block text-[10px] text-slate-400 uppercase font-semibold">已剖成果</span>
+                        <span id="s2-quality-count" class="text-sm font-bold text-teal-400">完美: 0 | 破損: 0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="s2-instructions" class="bg-slate-900 border border-slate-800 p-6 rounded-2xl text-center space-y-4 max-w-xl mx-auto my-8 shadow-xl">
+                <div class="text-5xl text-teal-400 mb-2">🔪</div>
+                <h4 class="text-lg font-bold text-white">【關卡說明：高難度剖蚵技藝】</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    剖蚵是一門與頑強生物力學對抗的精緻手藝。阿嬤們的手指極快且力道精巧。本次挑戰增加至**專業職人難度**：
+                </p>
+                <div class="text-left bg-slate-950/80 p-4 rounded-lg text-xs space-y-2 text-slate-300">
+                    <p class="font-bold text-teal-400">📌 剖蚵三部曲：</p>
+                    <p><b>1. 飄移插刀弱點：</b>黃色弱點會隨波<b>晃動漂移</b>，請緊跟並點擊它插刀！</p>
+                    <p><b>2. 克服閉殼阻力：</b>點擊「撬開」時，若停下點擊，<b>進度條將會不斷自動衰減倒退</b>！必須連續快速狂點！</p>
+                    <p><b>3. 完美切斷不破肚：</b>貝柱切割新增「精準對位儀」（速度已為您**降低放慢**，更好瞄準！），必須在旋轉指針<b>對準綠色安全區時按下「割斷」</b>！如果切歪刺破白嫩蚵肚，鮮汁流失將會變成「破損鮮蚵」，會影響拍賣售價！</p>
+                </div>
+                <button onclick="startStage2()" class="px-6 py-2.5 bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold rounded-full transition">
+                    接受職人挑戰
+                </button>
+            </div>
+
+            <div id="s2-game-container" class="hidden bg-slate-950 rounded-2xl border border-slate-800 p-6 min-h-[450px] flex flex-col items-center justify-between relative overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(15,23,42,0.6)_0%,rgba(2,6,23,1)_100%)] z-0"></div>
+                
+                <div class="z-10 text-center w-full max-w-md">
+                    <span id="s2-step-hint" class="block bg-teal-950/90 text-teal-300 px-4 py-2 rounded-full text-xs md:text-sm font-bold border border-teal-500/30 shadow-lg">
+                        步驟一：緊盯右側上下浮動的黃色弱點並點擊插刀！
+                    </span>
+                </div>
+
+                <div class="w-full max-w-md h-72 flex items-center justify-center relative z-20 my-4 select-none">
+                    <div class="absolute inset-0 z-30 pointer-events-none">
+                        <button id="hinge-target" class="pointer-events-auto absolute w-10 h-10 bg-amber-400 hover:bg-amber-300 rounded-full border-4 border-white shadow-[0_0_15px_#f59e0b] pulse-btn-gold cursor-pointer transition-all duration-300" style="right: 18%; top: 32%;"></button>
+                    </div>
+
+                    <div id="oyster-svg-container" class="w-72 h-72 relative pointer-events-none">
+                        <svg id="oyster-back" class="absolute inset-0 w-full h-full filter drop-shadow-[0_10px_15px_rgba(0,0,0,0.6)]" viewBox="0 0 200 200">
+                            <path d="M 40,110 C 20,70 50,30 110,25 C 160,20 185,75 160,135 C 140,175 70,180 40,110 Z" fill="#94a3b8" stroke="#334155" stroke-width="4" />
+                            <path d="M 55,95 C 40,70 60,45 105,40 C 140,35 155,75 140,115 C 125,145 75,150 55,95 Z" fill="#cbd5e1" />
+                            <g id="oyster-meat" class="opacity-0 transition-opacity duration-500">
+                                <path d="M 70,105 C 55,85 70,60 110,55 C 140,50 145,80 130,110 C 115,130 85,125 70,105 Z" fill="url(#oysterGradient)" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.15))" />
+                                <path d="M 100,58 C 115,55 130,65 125,85 C 120,95 105,90 95,80 Q 90,72 100,58 Z" fill="#475569" opacity="0.25" />
+                                <circle cx="115" cy="100" r="14" fill="#f8fafc" stroke="#10b981" stroke-width="2.5" />
+                            </g>
+                        </svg>
+
+                        <svg id="oyster-front" class="absolute inset-0 w-full h-full transition-all duration-300 origin-[110px_25px]" viewBox="0 0 200 200">
+                            <path d="M 40,110 C 20,70 50,30 110,25 C 160,20 185,75 160,135 C 140,175 70,180 40,110 Z" fill="#64748b" stroke="#1e293b" stroke-width="5" />
+                            <path d="M 48,100 C 32,72 58,40 108,35 C 148,30 158,80 138,125 C 120,155 78,155 48,100 Z" fill="#94a3b8" />
+                            <path d="M 60,60 Q 90,50 120,65" stroke="#cbd5e1" stroke-width="3" fill="none" />
+                            <path d="M 50,90 Q 95,80 135,100" stroke="#cbd5e1" stroke-width="3" fill="none" />
+                        </svg>
+
+                        <svg class="absolute w-0 h-0">
+                            <defs>
+                                <radialGradient id="oysterGradient" cx="45%" cy="45%" r="50%">
+                                    <stop offset="0%" stop-color="#ffffff" />
+                                    <stop offset="50%" stop-color="#f1f5f9" />
+                                    <stop offset="85%" stop-color="#e2e8f0" />
+                                    <stop offset="100%" stop-color="#cbd5e1" />
+                                </radialGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                </div>
+
+                <div id="s2-pry-bar-container" class="w-full max-w-sm space-y-3 z-20 hidden">
+                    <button id="btn-pry-action" class="w-full py-4 bg-gradient-to-r from-amber-500 to-yellow-500 active:from-amber-600 text-slate-950 font-extrabold text-base rounded-xl shadow-lg active:scale-[0.98] transition-all flex items-center justify-center space-x-2">
+                        <i class="fas fa-hand-rock animate-bounce"></i>
+                        <span>快速連續點擊「用力撬開蚵殼」！</span>
+                    </button>
+                    <div class="bg-slate-900 rounded-full h-5 border border-slate-800 overflow-hidden relative">
+                        <div id="s2-pry-bar" class="bg-gradient-to-r from-amber-500 to-yellow-400 h-full w-0 transition-all duration-100"></div>
+                        <span class="absolute inset-0 flex items-center justify-center text-[11px] font-bold text-white">
+                            開殼進度：<span id="pry-percent">0</span>% (不點擊會倒退喔！)
+                        </span>
+                    </div>
+                </div>
+
+                <div id="s2-cutter-container" class="w-full max-w-xs bg-slate-900 p-4 rounded-xl border border-slate-800 space-y-3 z-20 hidden text-center">
+                    <div class="text-xs text-slate-300 font-bold">精準切割：當紅色指針對準綠色貝柱帶，點擊割下！</div>
+                    
+                    <div class="relative bg-slate-950 h-6 rounded-full border border-slate-800 overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-between px-4 text-[9px] font-bold text-slate-300 pointer-events-none">
+                            <span>破損</span>
+                            <span>破損</span>
+                        </div>
+                        <div class="absolute top-0 bottom-0 bg-emerald-500/80 w-12 left-1/2 -translate-x-1/2"></div>
+                        <div id="s2-indicator-pin" class="absolute top-0 bottom-0 w-1 bg-red-500 left-0"></div>
+                    </div>
+
+                    <button id="btn-cut-action" class="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 text-slate-950 font-black rounded-xl pulse-btn-emerald active:scale-95 transition-transform text-sm">
+                        🔪 下刀切斷！
+                    </button>
+                </div>
+
+                <div class="z-20 flex flex-col items-center space-y-2 w-full">
+                    <button id="btn-next-oyster" class="hidden px-8 py-3 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 text-slate-950 font-black rounded-full shadow-lg transition transform hover:-translate-y-0.5 active:translate-y-0">
+                        剖下一顆鮮蚵 <i class="fas fa-arrow-right ml-1"></i>
+                    </button>
+                    <p class="text-[10px] text-slate-500">職人提示：若時機指針不在綠色區下刀，割破蚵肚會流失水分，拍賣價格會大打折扣！</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-stage3" class="hidden space-y-4">
+            <div class="bg-slate-900 p-4 rounded-2xl border border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <span class="bg-amber-900/60 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded text-xs font-bold">第三關</span>
+                    <h3 class="text-xl font-bold text-white mt-1">南港里鮮蚵拍賣：鎖定最高喊價！</h3>
+                    <p class="text-xs text-slate-400">五大行情區間考驗！完美鮮蚵價值高，破損鮮蚵價值折半。看準時機在「最窄的中央黃金天價區」拍板！</p>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <div class="text-center">
+                        <span class="block text-[10px] text-slate-400 uppercase font-semibold">待拍賣鮮蚵</span>
+                        <span id="s3-oyster-count" class="text-2xl font-black text-amber-400">0 / 0 <span class="text-xs">顆</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="s3-instructions" class="bg-slate-900 border border-slate-800 p-6 rounded-2xl text-center space-y-4 max-w-xl mx-auto my-8 shadow-xl">
+                <div class="text-5xl text-amber-400 mb-2">⚖️</div>
+                <h4 class="text-lg font-bold text-white">【關卡說明：五大價格區間競拍】</h4>
+                <p class="text-sm text-slate-300 leading-relaxed">
+                    現在是收成變現的關鍵時刻！南港漁市價格瞬息萬變，
+                    您將把前兩關辛苦剖出的白灰鮮蚵**「一顆顆單獨拍賣」**！
+                </p>
+                <div class="text-left bg-slate-950/80 p-4 rounded-lg text-xs space-y-2 text-slate-300">
+                    <p class="font-bold text-amber-400">📌 本次漁市機制：</p>
+                    <p>1. 橫條共有 **5 個價格區間**，**最好的「黃金天價區」放在最中央，且長度最窄（42% - 58%）**，極考驗眼力！</p>
+                    <p>2. <b>「完美無瑕鮮蚵」</b>在中央黃金區可喊到 <b>$45 - $50</b> 頂級天價！</p>
+                    <p>3. <b>「破損流汁鮮蚵」</b>因賣相不佳且水分流失，其拍賣價格範圍**全面折半**，在中央黃金區頂多獲得 <b>$20 - $25</b>。</p>
+                    <p>4. 每次拍板後，左側帳本會實時記錄每筆明細，並動態累加至總金額！</p>
+                </div>
+                <button onclick="startStage3()" class="px-6 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold rounded-full transition">
+                    進入拍賣大會
+                </button>
+            </div>
+
+            <div id="s3-market-container" class="hidden grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                <div class="bg-slate-900 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between h-[480px]">
+                    <div>
+                        <h5 class="text-sm font-black text-teal-400 border-b border-slate-800 pb-2 mb-3 flex items-center">
+                            <i class="fas fa-file-invoice-dollar mr-2 text-base"></i> 南港里拍賣實時帳冊
+                        </h5>
+                        <p class="text-[10px] text-slate-400 mb-2">每筆拍賣成交明細如下：</p>
+                        <div id="s3-ledger-list" class="space-y-1.5 max-h-[290px] overflow-y-auto pr-1 no-scrollbar text-xs">
+                            <div class="text-slate-500 italic text-center py-4">等待開槌拍賣...</div>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/80">
+                        <span class="text-xs text-slate-400 block font-semibold">💰 累計拍賣金額</span>
+                        <div class="flex items-baseline space-x-1">
+                            <span id="s3-ledger-total" class="text-3xl font-black text-yellow-400">$ 0</span>
+                            <span class="text-xs text-slate-500">元 NTD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 bg-slate-900 rounded-2xl border border-slate-800 p-6 flex flex-col justify-between items-center relative overflow-hidden h-[480px]">
+                    <div class="text-center w-full">
+                        <span id="s3-current-oyster-tag" class="bg-amber-900/80 text-amber-300 px-4 py-1 rounded-full text-xs font-bold border border-amber-500/40">
+                            準備進行第 1 顆鮮蚵拍賣
+                        </span>
+                        <div class="mt-4 flex justify-center items-center space-x-2">
+                            <span class="text-4xl" id="s3-oyster-emoji">🦪</span>
+                            <div class="text-left">
+                                <h4 id="s3-oyster-quality-text" class="text-xl font-extrabold text-white">白灰完美鮮蚵</h4>
+                                <p class="text-[11px] text-slate-400" id="s3-oyster-quality-desc">外觀完整、貝柱精準切斷，鎖水度高！</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="w-full space-y-4 my-2">
+                        <div class="relative bg-slate-950 h-10 rounded-xl border border-slate-800 overflow-hidden flex shadow-inner">
+                            <div class="bg-slate-800/60 w-[20%] h-full border-r border-slate-800 flex items-center justify-center text-[10px] text-slate-500 font-bold">低價區</div>
+                            <div class="bg-blue-950/40 w-[22%] h-full border-r border-slate-800 flex items-center justify-center text-[10px] text-blue-400 font-bold">平實區</div>
+                            <div class="bg-yellow-500/20 w-[16%] h-full border-r border-slate-800 flex items-center justify-center text-[11px] text-yellow-400 font-black animate-pulse">黃金天價</div>
+                            <div class="bg-emerald-950/40 w-[17%] h-full border-r border-slate-800 flex items-center justify-center text-[10px] text-emerald-400 font-bold">優質區</div>
+                            <div class="bg-sky-950/40 w-[25%] h-full flex items-center justify-center text-[10px] text-sky-400 font-bold">行情區</div>
+                            
+                            <div id="s3-pointer" class="absolute top-0 bottom-0 w-2.5 bg-gradient-to-b from-amber-400 to-yellow-500 border border-amber-400 shadow-[0_0_15px_#f59e0b] left-0 transform -translate-x-1/2 rounded z-20"></div>
+                        </div>
+
+                        <div class="text-center bg-slate-950 p-3 rounded-xl border border-slate-800 flex justify-around items-center">
+                            <div>
+                                <span class="text-[10px] text-slate-400 block">當前鎖定區間</span>
+                                <span id="current-zone-name" class="text-sm font-bold text-slate-300">平實價區</span>
+                            </div>
+                            <div class="h-8 w-px bg-slate-800"></div>
+                            <div>
+                                <span class="text-[10px] text-slate-400 block">指針即時估值</span>
+                                <span id="current-price-estimate" class="text-2xl font-black text-amber-400">$ 25 <span class="text-xs text-slate-400">NTD</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col space-y-2 w-full max-w-xs">
+                        <button id="btn-lock-price" class="w-full py-3.5 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 text-slate-950 font-black text-base rounded-xl pulse-btn-gold active:scale-[0.97] transition-all">
+                            🔨 拍板成交！(Lock)
+                        </button>
+                        <button id="btn-next-auction" class="hidden w-full py-3.5 bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black text-base rounded-xl active:scale-95 transition-transform flex items-center justify-center space-x-1">
+                            <span>下一顆鮮蚵開拍</span> <i class="fas fa-gavel"></i>
+                        </button>
+                        <button id="btn-finish-auction" class="hidden w-full py-3.5 bg-gradient-to-r from-teal-500 to-emerald-500 text-slate-950 font-black text-base rounded-xl active:scale-95 transition-transform">
+                            📜 拍賣完畢！查看剖蚵生涯成就
+                        </button>
+                    </div>
+
+                    <div class="text-center">
+                        <p class="text-[10px] text-slate-500">拍賣提示：指針正對最中央的黃金區（42%-58%）時拍下，可獲得最高報酬！</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="screen-result" class="hidden space-y-8 max-w-3xl mx-auto">
+            <div class="bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 rounded-3xl p-8 text-center space-y-6 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-teal-500 via-amber-500 to-blue-500"></div>
+                <span class="text-6xl">🏆</span>
+                <h3 class="text-3xl font-black text-white">香山南港剖蚵體驗結算</h3>
+                <p class="text-sm text-slate-400 max-w-md mx-auto">
+                    感謝您參與新竹香山南港社區的傳統文化洗禮！透過您的靈巧雙手與精準眼力，白灰粗糙的蚵殼轉化成了極具價值的在地豐收。
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-lg mx-auto py-2">
+                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800/80">
+                        <span class="text-xs text-slate-400 block font-medium">💪 綜合遊戲積分</span>
+                        <span id="result-score" class="text-2xl font-black text-teal-400">0 分</span>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800/80">
+                        <span class="text-xs text-slate-400 block font-medium">💰 漁市拍賣總收益</span>
+                        <span id="result-money" class="text-2xl font-black text-yellow-400">$ 0 元</span>
+                    </div>
+                </div>
+
+                <div class="bg-teal-950/40 p-5 rounded-2xl border border-teal-500/20 max-w-xl mx-auto">
+                    <span class="text-[11px] uppercase tracking-wider text-teal-400 font-bold block mb-1">獲得在地文化榮譽稱號</span>
+                    <h4 id="result-title" class="text-xl md:text-2xl font-black text-white">剖蚵體驗生 🐚</h4>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
+                    <button onclick="restartGame()" class="w-full sm:w-auto px-6 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl transition">
+                        再體驗一次 <i class="fas fa-redo ml-1 text-xs"></i>
+                    </button>
+                    <button onclick="shareCulture()" class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 text-slate-950 font-black rounded-xl shadow-md transition">
+                        分享南港文化成果 <i class="fas fa-share-alt ml-1 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <div id="image-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 max-w-4xl w-full rounded-2xl overflow-hidden shadow-2xl grid grid-cols-1 md:grid-cols-5 animate-fade-in">
+            <div class="md:col-span-3 bg-slate-950 flex items-center justify-center relative aspect-[4/3] md:aspect-auto">
+                <img id="modal-img" src="" alt="放大畫作" class="max-w-full max-h-[75vh] object-contain">
+            </div>
+            <div class="md:col-span-2 p-6 flex flex-col justify-between space-y-6 bg-slate-900 border-t md:border-t-0 md:border-l border-slate-800">
+                <div class="space-y-4">
+                    <div class="flex justify-between items-start">
+                        <h4 id="modal-title" class="text-xl font-black text-white">畫作名稱</h4>
+                        <button onclick="closeImageModal()" class="text-slate-400 hover:text-rose-400 transition text-lg"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="h-px bg-slate-800"></div>
+                    <p id="modal-desc" class="text-sm text-slate-300 leading-relaxed">賞析文字內容...</p>
+                    <div class="bg-slate-950/60 p-3 rounded-lg border border-slate-800/80 text-xs text-slate-400 space-y-1">
+                        <p class="font-bold text-teal-400">🔍 在地產業印記：</p>
+                        <p>畫作中生動的筆觸忠實記錄了新竹市香山南港里居民的生活軌跡，代表著大海、生態與陽光共同淬煉的產業歷史。</p>
+                    </div>
+                </div>
+                <button onclick="closeImageModal()" class="mt-6 w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl transition text-xs">
+                    關閉並返回
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-950 border-t border-slate-900 px-4 py-4 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <p>© 2026 新竹市香山區南港里 傳統剖蚵與生態教育小組。保留所有權利。</p>
+            <p>融合在地藝術創作：特別鳴謝社區長輩、畫家陳淑梅2023.10繪製作品及珍貴畫作授權。</p>
+        </div>
+    </footer>
+
+    <script>
+        let globalScore = 0;
+        let isMuted = false;
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSynthSound(type) {
+            if (isMuted) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.1);
+                } else if (type === 'score') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.08);
+                    gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.2);
+                } else if (type === 'hurt') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(120, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(60, audioCtx.currentTime + 0.25);
+                    gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                    gain.gain.linearRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.25);
+                }
+            } catch(e){}
+        }
+
+        document.getElementById('btn-audio-toggle').addEventListener('click', () => {
+            isMuted = !isMuted;
+            const icon = document.getElementById('btn-audio-toggle').querySelector('i');
+            if (isMuted) {
+                icon.className = 'fas fa-volume-mute text-rose-400 text-lg';
+            } else {
+                icon.className = 'fas fa-volume-up text-lg';
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+            }
+        });
+
+        function updateScore(v) {
+            globalScore += v;
+            document.getElementById('global-score').innerText = globalScore;
+        }
+
+        function switchScreen(screenId) {
+            const screens = ['screen-welcome', 'screen-stage1', 'screen-stage2', 'screen-stage3', 'screen-result'];
+            screens.forEach(s => document.getElementById(s).classList.add('hidden'));
+            document.getElementById(screenId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.getElementById('btn-start-game').addEventListener('click', () => {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            switchScreen('screen-stage1');
+        });
+
+        function zoomImage(src, title, desc) {
+            playSynthSound('click');
+            document.getElementById('modal-img').src = src;
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-desc').innerText = desc;
+            document.getElementById('image-modal').classList.remove('hidden');
+        }
+
+        function closeImageModal() {
+            document.getElementById('image-modal').classList.add('hidden');
+        }
+
+        function flashScreenRed() {
+            const container = document.getElementById('s1-game-container');
+            container.classList.add('flash-hurt');
+            setTimeout(() => { container.classList.remove('flash-hurt'); }, 400);
+        }
+
+        // --- 第一關核心邏輯（新增行動裝置智慧降量與縮小判定） ---
+        let s1Interval = null;
+        let s1TimerVal = 10;
+        let s1CollectedOysters = 0;
+        let s1Active = false;
+        const canvas = document.getElementById('stage1-canvas');
+        const ctx = canvas.getContext('2d');
+        
+        // 核心設定：檢測是否為手機或行動裝置
+        const isMobileDevice = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+        
+        // 初始玩家鐵牛車參數（寬高會在 resizeCanvas 中動態覆寫）
+        let player = { x: 100, y: 140, w: 60, h: 36, speed: 7 };
+        let items = [];
+        let keys = {};
+        let waveOffset = 0;
+
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            
+            // 行動裝置動態調整：若是小螢幕或手機，大幅縮小採蚵車體積與速度，防止判定範圍過大
+            if (canvas.width < 600 || isMobileDevice) {
+                player.w = 35;  // 寬度從 60 縮小到 35
+                player.h = 21;  // 高度等比例縮小
+                player.speed = 5; // 速度微調更平滑
+            } else {
+                player.w = 60;
+                player.h = 36;
+                player.speed = 7;
+            }
+            
+            player.y = canvas.height - 55;
+            player.x = canvas.width / 2 - player.w / 2;
+        }
+
+        window.addEventListener('keydown', (e) => { keys[e.key] = true; });
+        window.addEventListener('keyup', (e) => { keys[e.key] = false; });
+
+        const btnLeft = document.getElementById('btn-move-left');
+        const btnRight = document.getElementById('btn-move-right');
+        let touchLeft = false;
+        let touchRight = false;
+
+        btnLeft.addEventListener('touchstart', (e) => { e.preventDefault(); touchLeft = true; });
+        btnLeft.addEventListener('touchend', () => { touchLeft = false; });
+        btnRight.addEventListener('touchstart', (e) => { e.preventDefault(); touchRight = true; });
+        btnRight.addEventListener('touchend', () => { touchRight = false; });
+
+        function startStage1() {
+            playSynthSound('click');
+            document.getElementById('s1-instructions').classList.add('hidden');
+            document.getElementById('s1-game-container').classList.remove('hidden');
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            s1TimerVal = 10;
+            s1CollectedOysters = 0;
+            items = [];
+            document.getElementById('s1-timer').innerHTML = `${s1TimerVal} <span class="text-xs">秒</span>`;
+            document.getElementById('s1-count').innerHTML = `${s1CollectedOysters} <span class="text-xs">顆</span>`;
+            s1Active = true;
+
+            s1Interval = setInterval(() => {
+                s1TimerVal--;
+                document.getElementById('s1-timer').innerHTML = `${s1TimerVal} <span class="text-xs">秒</span>`;
+                if (s1TimerVal <= 0) {
+                    clearInterval(s1Interval);
+                    s1Active = false;
+                    setTimeout(() => {
+                        switchScreen('screen-stage2');
+                    }, 1000);
+                }
+            }, 1000);
+
+            requestAnimationFrame(stage1Loop);
+        }
+
+        function spawnItem() {
+            // 行動裝置動態調整：如果是手機，大幅調降物品生成率，避免窄螢幕落物過密
+            let baseChance = isMobileDevice || canvas.width < 600 ? 0.03 : 0.07;
+            
+            if (Math.random() < baseChance) {
+                let types = ['oyster', 'oyster', 'fish', 'crab'];
+                let chosenType = types[Math.floor(Math.random() * types.length)];
+                items.push({
+                    x: Math.random() * (canvas.width - 30) + 10,
+                    y: -20,
+                    type: chosenType,
+                    speed: Math.random() * 2 + 3,
+                    scale: Math.random() * 0.3 + 0.75,
+                    wiggleOffset: Math.random() * 100
+                });
+            }
+        }
+
+        function stage1Loop() {
+            if (!s1Active) return;
+
+            waveOffset += 0.04;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // 1. 繪製香山泥質灘地背景
+            ctx.fillStyle = '#1e293b';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#334155';
+            ctx.beginPath();
+            ctx.ellipse(canvas.width * 0.6, canvas.height * 0.4, 80, 20, 0.1, 0, Math.PI*2);
+            ctx.ellipse(canvas.width * 0.75, canvas.height * 0.7, 120, 15, -0.05, 0, Math.PI*2);
+            ctx.fill();
+
+            // 2. 多層疊加浪潮渲染
+            let seaGradDark = ctx.createLinearGradient(0, 0, canvas.width * 0.35, 0);
+            seaGradDark.addColorStop(0, '#0a2342');
+            seaGradDark.addColorStop(1, '#114b7a');
+            ctx.fillStyle = seaGradDark;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            for (let y = 0; y <= canvas.height; y += 15) {
+                let waveX = canvas.width * 0.28 + Math.sin(y * 0.02 + waveOffset) * 20;
+                ctx.lineTo(waveX, y);
+            }
+            ctx.lineTo(0, canvas.height);
+            ctx.closePath();
+            ctx.fill();
+
+            let seaGradLight = ctx.createLinearGradient(0, 0, canvas.width * 0.45, 0);
+            seaGradLight.addColorStop(0, 'rgba(14, 116, 144, 0.8)');
+            seaGradLight.addColorStop(1, 'rgba(6, 182, 212, 0.85)');
+            ctx.fillStyle = seaGradLight;
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            for (let y = 0; y <= canvas.height; y += 15) {
+                let waveX = canvas.width * 0.24 + Math.cos(y * 0.015 + waveOffset * 1.5) * 25;
+                ctx.lineTo(waveX, y);
+            }
+            ctx.lineTo(0, canvas.height);
+            ctx.closePath();
+            ctx.fill();
+
+            // 3. 採蚵車移動與控制
+            if (keys['ArrowLeft'] || keys['a'] || touchLeft) {
+                player.x = Math.max(0, player.x - player.speed);
+            }
+            if (keys['ArrowRight'] || keys['d'] || touchRight) {
+                player.x = Math.min(canvas.width - player.w, player.x + player.speed);
+            }
+
+            // 繪製藍色採蚵鐵牛車車體
+            ctx.fillStyle = '#0284c7';
+            ctx.fillRect(player.x, player.y + 10, player.w, player.h - 10);
+            ctx.fillStyle = '#0c4a6e';
+            ctx.fillRect(player.x + 8, player.y, player.w - 16, 10);
+            // 車輪
+            ctx.fillStyle = '#0f172a';
+            ctx.beginPath();
+            ctx.arc(player.x + player.w * 0.25, player.y + player.h, 8, 0, Math.PI*2);
+            ctx.arc(player.x + player.w * 0.75, player.y + player.h, 8, 0, Math.PI*2);
+            ctx.fill();
+            // 三角形車頭裝飾
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath();
+            ctx.moveTo(player.x + player.w/2 - 12, player.y + 8);
+            ctx.lineTo(player.x + player.w/2 + 12, player.y + 8);
+            ctx.lineTo(player.x + player.w/2, player.y - 4);
+            ctx.closePath();
+            ctx.fill();
+
+            // 4. 更新並繪製物件
+            spawnItem();
+            for (let i = items.length - 1; i >= 0; i--) {
+                let item = items[i];
+                item.y += item.speed;
+
+                if (item.type === 'oyster') {
+                    ctx.save();
+                    ctx.translate(item.x, item.y);
+                    ctx.scale(item.scale, item.scale);
+                    ctx.strokeStyle = '#451a03';
+                    ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.moveTo(15, -10); ctx.lineTo(15, 30); ctx.stroke();
+                    ctx.fillStyle = '#f1f5f9'; ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
+                    ctx.beginPath(); ctx.ellipse(12, 10, 11, 15, 0.2, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+                    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1;
+                    ctx.beginPath(); ctx.arc(12, 10, 6, 0.5, Math.PI); ctx.stroke();
+                    ctx.fillStyle = '#cbd5e1';
+                    ctx.beginPath(); ctx.ellipse(18, 22, 12, 16, -0.3, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+                    ctx.restore();
+                } else if (item.type === 'fish') {
+                    ctx.save();
+                    ctx.translate(item.x + Math.sin(waveOffset * 3 + item.wiggleOffset) * 12, item.y);
+                    ctx.fillStyle = '#515a5a';
+                    ctx.beginPath(); ctx.ellipse(16, 16, 18, 9, 0.1, 0, Math.PI*2); ctx.fill();
+                    ctx.fillStyle = '#fff';
+                    ctx.beginPath(); ctx.arc(8, 10, 5, 0, Math.PI*2); ctx.arc(14, 9, 5, 0, Math.PI*2); ctx.fill();
+                    ctx.fillStyle = '#000';
+                    ctx.beginPath(); ctx.arc(8, 10, 2, 0, Math.PI*2); ctx.arc(14, 9, 2, 0, Math.PI*2); ctx.fill();
+                    ctx.restore();
+                } else if (item.type === 'crab') {
+                    ctx.save();
+                    ctx.translate(item.x, item.y + Math.cos(waveOffset * 2 + item.wiggleOffset) * 6);
+                    ctx.fillStyle = '#c0392b';
+                    ctx.fillRect(6, 10, 20, 12);
+                    ctx.fillStyle = '#e74c3c';
+                    ctx.fillRect(2, 4, 8, 8);
+                    ctx.fillStyle = '#fff';
+                    ctx.beginPath(); ctx.arc(12, 6, 3, 0, Math.PI*2); ctx.arc(20, 6, 3, 0, Math.PI*2); ctx.fill();
+                    ctx.restore();
+                }
+
+                // 碰撞檢測邏輯
+                if (item.y + 15 >= player.y && item.y <= player.y + player.h &&
+                    item.x + 15 >= player.x && item.x <= player.x + player.w) {
+                    
+                    if (item.type === 'oyster') {
+                        s1CollectedOysters++;
+                        document.getElementById('s1-count').innerHTML = `${s1CollectedOysters} <span class="text-xs">顆</span>`;
+                        updateScore(10);
+                        playSynthSound('score');
+                    } else {
+                        updateScore(-5);
+                        flashScreenRed();
+                        playSynthSound('hurt');
+                    }
+                    items.splice(i, 1);
+                    continue;
+                }
+
+                if (item.y > canvas.height + 30) {
+                    items.splice(i, 1);
+                }
+            }
+
+            requestAnimationFrame(stage1Loop);
+        }
+
+        // --- 第二關核心邏輯 ---
+        let s2TotalOystersToShuck = 0;
+        let s2Progress = 0;
+        let s2ScoreAccumulated = 0;
+        let s2PerfectCount = 0;
+        let s2DamagedCount = 0;
+
+        let currentOysterState = 'idle'; 
+        let driftAngle = 0;
+        let pryProgress = 0;
+        let scoreForThisOyster = 150;
+
+        let s2LoopId = null;
+        let pinPos = 0;
+        let pinSpeed = 1.5;
+
+        function startStage2() {
+            playSynthSound('click');
+            document.getElementById('s2-instructions').classList.add('hidden');
+            document.getElementById('s2-game-container').classList.remove('hidden');
+            s2TotalOystersToShuck = Math.max(2, s1CollectedOysters);
+            s2Progress = 0;
+            s2ScoreAccumulated = 0;
+            s2PerfectCount = 0;
+            s2DamagedCount = 0;
+            updateStage2Status();
+            setupOysterInteract();
+            if (s2LoopId) cancelAnimationFrame(s2LoopId);
+            s2LoopId = requestAnimationFrame(stage2GameLoop);
+        }
+
+        function updateStage2Status() {
+            document.getElementById('s2-progress').innerHTML = `${s2Progress} / ${s2TotalOystersToShuck} <span class="text-xs">顆</span>`;
+            document.getElementById('s2-quality-count').innerText = `完美: ${s2PerfectCount} | 破損: ${s2DamagedCount}`;
+        }
+
+        function setupOysterInteract() {
+            currentOysterState = 'idle';
+            pryProgress = 0;
+            scoreForThisOyster = 150;
+            document.getElementById('s2-step-hint').innerText = "步驟一：黃金弱點正隨水波不斷「飄移飄忽」，看準時機點擊插刀！";
+            document.getElementById('hinge-target').classList.remove('hidden');
+            document.getElementById('s2-cutter-container').classList.add('hidden');
+            document.getElementById('s2-pry-bar-container').classList.add('hidden');
+            document.getElementById('btn-next-oyster').classList.add('hidden');
+            document.getElementById('oyster-meat').style.opacity = '0';
+            document.getElementById('oyster-front').style.transform = 'rotate(0deg) translate(0px, 0px)';
+        }
+
+        function stage2GameLoop() {
+            if (document.getElementById('screen-stage2').classList.contains('hidden')) return;
+            driftAngle += 0.05;
+
+            if (currentOysterState === 'idle') {
+                const hinge = document.getElementById('hinge-target');
+                const baseTop = 32;
+                const baseRight = 18;
+                const offsetTop = Math.sin(driftAngle) * 12;
+                const offsetRight = Math.cos(driftAngle * 1.5) * 6;
+                hinge.style.top = `${baseTop + offsetTop}%`;
+                hinge.style.right = `${baseRight + offsetRight}%`;
+            }
+
+            if (currentOysterState === 'prying') {
+                pryProgress = Math.max(0, pryProgress - 0.28);
+                updatePryBar();
+            }
+
+            if (currentOysterState === 'cutting') {
+                pinPos += pinSpeed;
+                if (pinPos > 100 || pinPos < 0) {
+                    pinSpeed = -pinSpeed;
+                }
+                document.getElementById('s2-indicator-pin').style.left = `${pinPos}%`;
+            }
+
+            s2LoopId = requestAnimationFrame(stage2GameLoop);
+        }
+
+        document.getElementById('hinge-target').addEventListener('click', () => {
+            playSynthSound('click');
+            currentOysterState = 'prying';
+            document.getElementById('hinge-target').classList.add('hidden');
+            document.getElementById('s2-pry-bar-container').classList.remove('hidden');
+            document.getElementById('s2-step-hint').innerText = "步驟二：插刀成功！請發揮阿嬤的手速，快速狂點按鈕撬開堅硬的閉殼肌！";
+            pryProgress = 15;
+            updatePryBar();
+        });
+
+        document.getElementById('btn-pry-action').addEventListener('click', () => {
+            if (currentOysterState !== 'prying') return;
+            playSynthSound('click');
+            pryProgress += 8; 
+            if (pryProgress > 100) pryProgress = 100;
+            updatePryBar();
+
+            let angle = (pryProgress / 100) * 45;
+            let transX = (pryProgress / 100) * -25;
+            let transY = (pryProgress / 100) * -15;
+            document.getElementById('oyster-front').style.transform = `rotate(-${angle}deg) translate(${transX}px, ${transY}px)`;
+
+            if (pryProgress >= 100) {
+                currentOysterState = 'cutting';
+                document.getElementById('s2-pry-bar-container').classList.add('hidden');
+                document.getElementById('s2-cutter-container').classList.remove('hidden');
+                document.getElementById('oyster-meat').style.opacity = '1';
+                document.getElementById('s2-step-hint').innerText = "步驟三：外殼已成功撬開！請在紅色掃描指針對準正中央「綠色安全貝柱帶」時，按下割斷！";
+                pinPos = 0;
+            }
+        });
+
+        function updatePryBar() {
+            document.getElementById('s2-pry-bar').style.w = `${pryProgress}%`; // 修正原程式縮寫問題
+            document.getElementById('s2-pry-bar').style.width = `${pryProgress}%`;
+            document.getElementById('pry-percent').innerText = Math.floor(pryProgress);
+        }
+
+        document.getElementById('btn-cut-action').addEventListener('click', () => {
+            if (currentOysterState !== 'cutting') return;
+            s2Progress++;
+            
+            // 中央綠色安全帶範圍
+            if (pinPos >= 42 && pinPos <= 58) {
+                s2PerfectCount++;
+                scoreForThisOyster = 150;
+                document.getElementById('s2-step-hint').innerHTML = "✨ <span class='text-emerald-400 font-bold'>完美切割！</span> 貝柱完整、蚵肚圓潤飽滿，獲得最高品質！";
+                playSynthSound('score');
+            } else {
+                s2DamagedCount++;
+                scoreForThisOyster = 60;
+                document.getElementById('s2-step-hint').innerHTML = "❌ <span class='text-rose-400 font-bold'>割破破肚！</span> 下刀偏移，蚵汁外流，這顆價值將大幅下降！";
+                playSynthSound('hurt');
+            }
+
+            currentOysterState = 'done';
+            document.getElementById('s2-cutter-container').classList.add('hidden');
+            s2ScoreAccumulated += scoreForThisOyster;
+            updateScore(scoreForThisOyster);
+            updateStage2Status();
+
+            if (s2Progress < s2TotalOystersToShuck) {
+                document.getElementById('btn-next-oyster').classList.remove('hidden');
+            } else {
+                setTimeout(() => {
+                    switchScreen('screen-stage3');
+                }, 2200);
+            }
+        });
+
+        document.getElementById('btn-next-oyster').addEventListener('click', () => {
+            setupOysterInteract();
+        });
+
+        // --- 第三關核心邏輯 ---
+        let s3Active = false;
+        let s3LoopId = null;
+        let s3PointerPos = 0;
+        let s3PointerSpeed = 1.3; 
+        let currentMarketPrice = 25;
+        let s3OysterQueue = [];
+        let s3CurrentIndex = 0;
+        let s3AccumulatedMoney = 0;
+
+        function startStage3() {
+            playSynthSound('click');
+            document.getElementById('s3-instructions').classList.add('hidden');
+            document.getElementById('s3-market-container').classList.remove('hidden');
+            
+            s3OysterQueue = [];
+            for (let i = 0; i < s2PerfectCount; i++) {
+                s3OysterQueue.push({ id: i + 1, quality: 'perfect' });
+            }
+            for (let i = 0; i < s2DamagedCount; i++) {
+                s3OysterQueue.push({ id: s2PerfectCount + i + 1, quality: 'damaged' });
+            }
+            s3CurrentIndex = 0;
+            s3AccumulatedMoney = 0;
+
+            document.getElementById('s3-ledger-list').innerHTML = `<div class="text-slate-500 italic text-center py-4">正在準備首宗鮮蚵競標...</div>`;
+            document.getElementById('s3-ledger-total').innerText = "$ 0";
+            
+            setupAuctionForCurrentOyster();
+        }
+
+        function setupAuctionForCurrentOyster() {
+            if (s3CurrentIndex >= s3OysterQueue.length) {
+                return;
+            }
+            const currentOyster = s3OysterQueue[s3CurrentIndex];
+
+            document.getElementById('s3-current-oyster-tag').innerText = `進行中：第 ${s3CurrentIndex + 1} / ${s3OysterQueue.length} 顆鮮蚵競標`;
+            document.getElementById('s3-oyster-count').innerText = `${s3CurrentIndex + 1} / ${s3OysterQueue.length}`;
+
+            if (currentOyster.quality === 'perfect') {
+                document.getElementById('s3-oyster-emoji').innerText = "🦪";
+                document.getElementById('s3-oyster-quality-text').innerText = "白灰完美鮮蚵";
+                document.getElementById('s3-oyster-quality-text').className = "text-xl font-extrabold text-teal-400";
+                document.getElementById('s3-oyster-quality-desc').innerText = "外觀完整、貝柱精準切斷，鎖水度高，極受中高檔餐廳歡迎！";
+            } else {
+                document.getElementById('s3-oyster-emoji').innerText = "💧";
+                document.getElementById('s3-oyster-quality-text').innerText = "破損流汁鮮蚵";
+                document.getElementById('s3-oyster-quality-text').className = "text-xl font-extrabold text-rose-400";
+                document.getElementById('s3-oyster-quality-desc').innerText = "下刀不慎刺破肚，鮮味與水分正在流失，只能做次級加工包裝。";
+            }
+
+            document.getElementById('btn-lock-price').classList.remove('hidden');
+            document.getElementById('btn-next-auction').classList.add('hidden');
+            document.getElementById('btn-finish-auction').classList.add('hidden');
+
+            s3PointerPos = 0;
+            s3Active = true;
+            if (s3LoopId) cancelAnimationFrame(s3LoopId);
+            s3LoopId = requestAnimationFrame(stage3MarketLoop);
+        }
+
+        function stage3MarketLoop() {
+            if (!s3Active || document.getElementById('screen-stage3').classList.contains('hidden')) return;
+
+            s3PointerPos += s3PointerSpeed;
+            if (s3PointerPos > 100 || s3PointerPos < 0) {
+                s3PointerSpeed = -s3PointerSpeed;
+            }
+
+            document.getElementById('s3-pointer').style.left = `${s3PointerPos}%`;
+
+            const currentOyster = s3OysterQueue[s3CurrentIndex];
+            const result = calculateLivePrice(s3PointerPos, currentOyster.quality);
+            currentMarketPrice = result.price;
+
+            document.getElementById('current-zone-name').innerText = result.zoneName;
+            document.getElementById('current-zone-name').className = `text-sm font-bold ${result.zoneColorClass}`;
+            document.getElementById('current-price-estimate').innerHTML = `$ ${currentMarketPrice} <span class="text-xs text-slate-400">NTD</span>`;
+
+            s3LoopId = requestAnimationFrame(stage3MarketLoop);
+        }
+
+        function calculateLivePrice(pos, quality) {
+            let zone = 1;
+            let zoneName = "";
+            let zoneColorClass = "";
+            let price = 0;
+
+            if (pos >= 0 && pos < 20) {
+                zone = 1; zoneName = "🔴 滯銷賤價區"; zoneColorClass = "text-rose-400 font-medium";
+                let pct = pos / 20;
+                price = quality === 'perfect' ? Math.round(5 + pct * 10) : Math.round(2 + pct * 5);
+            } else if (pos >= 20 && pos < 42) {
+                zone = 2; zoneName = "🟡 平實價格區"; zoneColorClass = "text-amber-300";
+                let pct = (pos - 20) / 22;
+                price = quality === 'perfect' ? Math.round(15 + pct * 10) : Math.round(7 + pct * 5);
+            } else if (pos >= 42 && pos < 58) {
+                zone = 3; zoneName = "✨ 黃金天價區 ✨"; zoneColorClass = "text-yellow-400 font-black animate-pulse text-lg";
+                let pct = (pos - 42) / 16;
+                price = quality === 'perfect' ? Math.round(45 + pct * 5) : Math.round(22 + pct * 3);
+            } else if (pos >= 58 && pos < 75) {
+                zone = 4; zoneName = "🟢 優質價格區"; zoneColorClass = "text-emerald-400 font-bold";
+                let pct = (pos - 58) / 17;
+                price = quality === 'perfect' ? Math.round(25 + pct * 15) : Math.round(12 + pct * 8);
+            } else {
+                zone = 5; zoneName = "🔵 一般行情區"; zoneColorClass = "text-sky-300 font-bold";
+                let pct = (pos - 75) / 25;
+                price = quality === 'perfect' ? Math.round(10 + pct * 15) : Math.round(5 + pct * 7);
+            }
+
+            return { price, zoneName, zoneColorClass };
+        }
+
+        document.getElementById('btn-lock-price').addEventListener('click', () => {
+            if (!s3Active) return;
+            s3Active = false; 
+
+            const currentOyster = s3OysterQueue[s3CurrentIndex];
+            const finalEarned = currentMarketPrice;
+            s3AccumulatedMoney += finalEarned;
+
+            playSynthSound('score');
+
+            const ledgerList = document.getElementById('s3-ledger-list');
+            if (s3CurrentIndex === 0) ledgerList.innerHTML = "";
+
+            const newItem = document.createElement('div');
+            newItem.className = "flex justify-between items-center bg-slate-950/70 p-2 rounded border border-slate-800/60 hover:border-teal-500/20 transition animate-fade-in";
+            
+            const qualityBadge = currentOyster.quality === 'perfect' 
+                ? '<span class="text-[10px] bg-teal-950 text-teal-400 px-1 rounded">完美</span>' 
+                : '<span class="text-[10px] bg-rose-950 text-rose-400 px-1 rounded">破損</span>';
+
+            newItem.innerHTML = `
+                <span class="text-slate-300 font-medium">第 ${currentOyster.id} 拍 ${qualityBadge}</span>
+                <span class="font-bold text-white">$ ${finalEarned} <span class="text-[10px] text-slate-500">元</span></span>
+            `;
+            ledgerList.appendChild(newItem);
+            ledgerList.scrollTop = ledgerList.scrollHeight;
+
+            document.getElementById('s3-ledger-total').innerText = `$ ${s3AccumulatedMoney}`;
+            document.getElementById('btn-lock-price').classList.add('hidden');
+
+            if (s3CurrentIndex + 1 < s3OysterQueue.length) {
+                document.getElementById('btn-next-auction').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-finish-auction').classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('btn-next-auction').addEventListener('click', () => {
+            s3CurrentIndex++;
+            setupAuctionForCurrentOyster();
+        });
+
+        document.getElementById('btn-finish-auction').addEventListener('click', () => {
+            playSynthSound('click');
+            switchScreen('screen-result');
+            
+            document.getElementById('result-score').innerText = `${globalScore} 分`;
+            document.getElementById('result-money').innerText = `$ ${s3AccumulatedMoney} 元`;
+            
+            let title = "剖蚵體驗生 🐚";
+            if (s3AccumulatedMoney >= 350) {
+                title = "南港里特級剖蚵金牌商 🏆";
+            } else if (s3AccumulatedMoney >= 160) {
+                title = "香山資深剖蚵達人 🦪";
+            }
+            document.getElementById('result-title').innerText = title;
+        });
+
+        function restartGame() {
+            globalScore = 0;
+            s1CollectedOysters = 0;
+            s2PerfectCount = 0;
+            s2DamagedCount = 0;
+            s3AccumulatedMoney = 0;
+            updateScore(0);
+            switchScreen('screen-welcome');
+        }
+
+        function shareCulture() {
+            const title = document.getElementById('result-title').innerText;
+            const textToCopy = `我在【香山南港：潮汐與指尖的交響】中榮獲「${title}」，今日累計拍賣得 $${s3AccumulatedMoney} 元！快來體驗新竹南港里的傳統剖蚵魅力！`;
+            
+            const tempInput = document.createElement("input");
+            tempInput.value = textToCopy;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            const btn = document.querySelector('button[onclick="shareCulture()"]');
+            const origHTML = btn.innerHTML;
+            btn.innerHTML = `<i class="fas fa-check mr-1"></i> 已複製成果文字！`;
+            setTimeout(() => { btn.innerHTML = origHTML; }, 2000);
+        }
+    </script>
+</body>
+</html>
